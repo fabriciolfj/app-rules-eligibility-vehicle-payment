@@ -2,10 +2,9 @@ package adapters
 
 import (
 	"log"
-
-	"github.com/fabriciolfj/rules-elegibility/data"
-	"github.com/fabriciolfj/rules-elegibility/entities"
-	"github.com/fabriciolfj/rules-elegibility/repositories"
+	"rules-elegibility/data"
+	"rules-elegibility/entities"
+	"rules-elegibility/repositories"
 )
 
 type SaveCustomerAdapter struct {
@@ -23,7 +22,7 @@ func (adapter *SaveCustomerAdapter) Process(customer *entities.Customer) error {
 
 	err := adapter.repository.Save(customerData)
 	if err != nil {
-		log.Fatal("failed to save customer", err)
+		log.Println("INFO: failed to save customer", err)
 	}
 
 	return nil

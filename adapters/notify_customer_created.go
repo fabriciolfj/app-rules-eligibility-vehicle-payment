@@ -3,10 +3,10 @@ package adapters
 import (
 	"encoding/json"
 	"log"
+	"rules-elegibility/dtos"
+	"rules-elegibility/entities"
+	"rules-elegibility/producers"
 
-	"github.com/fabriciolfj/rules-elegibility/dtos"
-	"github.com/fabriciolfj/rules-elegibility/entities"
-	"github.com/fabriciolfj/rules-elegibility/producers"
 	"github.com/magiconair/properties"
 )
 
@@ -28,7 +28,7 @@ func (notify NotifyCustomerCreatedAdapter) Process(customer *entities.Customer) 
 
 	message, err := json.Marshal(dto)
 	if err != nil {
-		log.Fatal("error marshalling customer message %s", err)
+		log.Println("ERROR: error marshalling customer message {}", err)
 	}
 
 	notify.producer.SendMessage(string(message), topic)
@@ -42,7 +42,7 @@ func getTopic() (string, error) {
 
 	topic := prod.GetString("topic.request.process.evaluate", "")
 	if topic == "" {
-		log.Fatal("no topic information provided")
+		log.Println("WARN: no topic information provided")
 	}
 
 	return topic, nil

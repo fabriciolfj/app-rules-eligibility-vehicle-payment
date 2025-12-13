@@ -4,16 +4,15 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
-
-	"github.com/fabriciolfj/rules-elegibility/dtos"
-	"github.com/fabriciolfj/rules-elegibility/usecases"
+	"rules-elegibility/customersave"
+	"rules-elegibility/dtos"
 )
 
 type CustomerController struct {
-	useCaseSave *usecases.CustomerSaveUseCase
+	useCaseSave *customersave.CustomerSaveUseCase
 }
 
-func ProviderCustomerController(uc *usecases.CustomerSaveUseCase) *CustomerController {
+func ProviderCustomerController(uc *customersave.CustomerSaveUseCase) *CustomerController {
 	return &CustomerController{
 		useCaseSave: uc,
 	}
@@ -21,9 +20,9 @@ func ProviderCustomerController(uc *usecases.CustomerSaveUseCase) *CustomerContr
 
 func (controller *CustomerController) HandleCreate(w http.ResponseWriter, r *http.Request) {
 	var request dtos.CustomerRequest
-	log.Printf("receive payload: %s", r.Body)
 
 	err := json.NewDecoder(r.Body).Decode(&request)
+	log.Printf("INFO: receive payload: %s", request)
 	if err != nil {
 		badRequest(w, err)
 	}

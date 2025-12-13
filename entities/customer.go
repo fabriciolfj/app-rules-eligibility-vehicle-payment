@@ -1,9 +1,14 @@
 package entities
 
-import "github.com/shopspring/decimal"
+import (
+	"time"
+
+	"github.com/shopspring/decimal"
+)
 
 type Customer struct {
-	Code     string
-	Document string
-	Income   decimal.Decimal
+	Code      string
+	DateBirth time.Time
+	Document  string
+	Income    decimal.Decimal
 }

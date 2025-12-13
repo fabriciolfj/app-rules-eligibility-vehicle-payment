@@ -1,12 +1,15 @@
 package dtos
 
 import (
-	"github.com/fabriciolfj/rules-elegibility/entities"
+	"rules-elegibility/entities"
+	"time"
+
 	"github.com/shopspring/decimal"
 )
 
 type CustomerRequest struct {
 	Code     string          `json:"code"`
+	DateBith time.Time       `json:"dateBith"`
 	Document string          `json:"document"`
 	Income   decimal.Decimal `json:"income"`
 }
@@ -17,8 +20,9 @@ type CustomerMessage struct {
 
 func (dto CustomerRequest) ToEntity() *entities.Customer {
 	return &entities.Customer{
-		Code:     dto.Code,
-		Document: dto.Document,
-		Income:   dto.Income,
+		Code:      dto.Code,
+		DateBirth: dto.DateBith,
+		Document:  dto.Document,
+		Income:    dto.Income,
 	}
 }

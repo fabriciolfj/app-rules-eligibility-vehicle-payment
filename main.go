@@ -80,7 +80,6 @@ func listenerProcessRules() {
 }
 
 func main() {
+	go listenerProcessRules()
 	appHttp()
-	listenerProcessRules()
-
 }

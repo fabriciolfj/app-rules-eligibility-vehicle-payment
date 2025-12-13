@@ -1,8 +1,9 @@
 package producers
 
 import (
+	"rules-elegibility/configuration"
+
 	"github.com/IBM/sarama"
-	"github.com/fabriciolfj/rules-elegibility/configuration"
 )
 
 type RuleProcessProducer struct {

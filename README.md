@@ -33,3 +33,11 @@ Sistema de regras de elegibilidade do cliente para financiamento de veículos.
 
 - go
 
+## Build
+```
+go mod init rules-elegibility
+go build
+go mod tidy
+
+```
+

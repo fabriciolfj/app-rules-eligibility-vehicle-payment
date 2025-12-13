@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"rules-elegibility/data"
 
-	"github.com/fabriciolfj/rules-elegibility/data"
 	"github.com/magiconair/properties"
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
