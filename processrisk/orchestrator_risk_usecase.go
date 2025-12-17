@@ -17,7 +17,7 @@ func ProviderOrchestratorRiskUsecase(find commons.FindCustomerGateway, useCases 
 	}
 }
 
-// TODO colocar status
+// TODO colocar status colocar regras no contrato
 func (orchestrator *OrchestratorRiskUsecase) ProcessCheck(code string) {
 	customer, err := orchestrator.find.Process(code)
 	if err != nil {
