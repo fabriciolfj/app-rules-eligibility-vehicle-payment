@@ -18,7 +18,13 @@ func ProviderSaveCustomerAdapter(customerRepository *repositories.CustomerReposi
 }
 
 func (adapter *SaveCustomerAdapter) Process(customer *entities.Customer) error {
-	customerData := data.ToData(customer)
+	result, _ := adapter.repository.Find(customer.Code)
+	var customerData *data.CustomerData
+	if result == nil {
+		customerData = data.ToData(customer)
+	} else {
+		customerData = data.ToUpdateData(result, customer)
+	}
 
 	err := adapter.repository.Save(customerData)
 	if err != nil {

@@ -1,6 +1,8 @@
 package customersave
 
-import "rules-elegibility/entities"
+import (
+	"rules-elegibility/entities"
+)
 
 type CustomerSaveGateway interface {
 	Process(entity *entities.Customer) error

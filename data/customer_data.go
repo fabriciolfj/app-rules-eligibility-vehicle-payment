@@ -26,13 +26,22 @@ func (data *CustomerData) ToEntity() *entities.Customer {
 	}
 }
 
-func ToData(entity *entities.Customer) CustomerData {
-	return CustomerData{
+func ToData(entity *entities.Customer) *CustomerData {
+	return &CustomerData{
 		Document:    entity.Document,
 		Code:        entity.Code,
 		Income:      entity.Income,
 		DateBirth:   entity.DateBirth,
-		DateCreated: time.DateTime,
-		DateUpdated: time.DateTime,
+		DateCreated: time.Now().Format("2006-01-02 15:04:05"),
+		DateUpdated: time.Now().Format("2006-01-02 15:04:05"),
 	}
+}
+
+func ToUpdateData(data *CustomerData, entity *entities.Customer) *CustomerData {
+	data.DateBirth = entity.DateBirth
+	data.Document = entity.Document
+	data.Income = entity.Income
+	data.DateUpdated = time.Now().Format("2006-01-02 15:04:05")
+
+	return data
 }

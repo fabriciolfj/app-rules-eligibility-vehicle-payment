@@ -1,4 +1,4 @@
-package processrisk
+package commons
 
 import "rules-elegibility/entities"
 

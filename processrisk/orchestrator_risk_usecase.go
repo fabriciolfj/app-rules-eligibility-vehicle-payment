@@ -2,20 +2,22 @@ package processrisk
 
 import (
 	"log"
+	"rules-elegibility/commons"
 )
 
 type OrchestratorRiskUsecase struct {
-	find     FindCustomerGateway
+	find     commons.FindCustomerGateway
 	useCases []AssessRisckUseCase
 }
 
-func ProviderOrchestratorRiskUsecase(find FindCustomerGateway, useCases []AssessRisckUseCase) *OrchestratorRiskUsecase {
+func ProviderOrchestratorRiskUsecase(find commons.FindCustomerGateway, useCases []AssessRisckUseCase) *OrchestratorRiskUsecase {
 	return &OrchestratorRiskUsecase{
 		find:     find,
 		useCases: useCases,
 	}
 }
 
+// TODO colocar status
 func (orchestrator *OrchestratorRiskUsecase) ProcessCheck(code string) {
 	customer, err := orchestrator.find.Process(code)
 	if err != nil {
@@ -26,7 +28,7 @@ func (orchestrator *OrchestratorRiskUsecase) ProcessCheck(code string) {
 	for _, usecase := range orchestrator.useCases {
 		err = usecase.ProcessCheck(customer)
 		if err != nil {
-			log.Println("ERROR: fail check risck customer %s, details %w", customer.Code, err.Error())
+			log.Printf("ERROR: fail check risk customer %s, details %s", customer.Code, err.Error())
 			return
 		}
 	}

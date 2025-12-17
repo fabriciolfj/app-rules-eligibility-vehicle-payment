@@ -13,7 +13,7 @@ type MinimumIncomeUseCase struct {
 }
 
 type FindContractGateway interface {
-	GetContract(customer *entities.Customer) entities.Contract
+	GetContract(customer *entities.Customer) (*entities.Contract, error)
 }
 
 func ProviderMinimumIncomeUseCase(gateway FindContractGateway) *MinimumIncomeUseCase {
@@ -23,11 +23,14 @@ func ProviderMinimumIncomeUseCase(gateway FindContractGateway) *MinimumIncomeUse
 }
 
 func (m MinimumIncomeUseCase) ProcessCheck(customer *entities.Customer) error {
-	contract := m.findContract.GetContract(customer)
+	contract, err := m.findContract.GetContract(customer)
+	if err != nil {
+		return err
+	}
 
 	incomeCalc := customer.Income.Mul(decimal.NewFromFloat(0.3))
 
-	log.Println("INFO: income {}, contract {}, to customer {}", contract.Value, incomeCalc, customer.Document)
+	log.Printf("INFO: income %s, contract %s, to customer %s", incomeCalc, contract.Value, customer.Document)
 
 	if incomeCalc.Compare(contract.Value) == -1 {
 		return errors.New("income calculation failed")

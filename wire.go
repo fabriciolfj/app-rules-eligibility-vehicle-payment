@@ -5,6 +5,7 @@ package main
 
 import (
 	"rules-elegibility/adapters"
+	"rules-elegibility/commons"
 	"rules-elegibility/configuration"
 	"rules-elegibility/controller"
 	"rules-elegibility/customersave"
@@ -48,7 +49,7 @@ func InitListenerProcessWire() (*listeners.CustomerCreatedListener, error) {
 		configuration.ProvideKafkaConfig,
 		configuration.ProviderDataBase,
 		repositories.ProviderCustomerRepository,
-		wire.Bind(new(processrisk.FindCustomerGateway), new(*adapters.FindCustomerAdapter)),
+		wire.Bind(new(commons.FindCustomerGateway), new(*adapters.FindCustomerAdapter)),
 		adapters.ProviderFindCustomerAdapter,
 		wire.Bind(new(processrisk.FindContractGateway), new(*adapters.FindContractAdapter)),
 		adapters.ProviderFindContractAdapter,
