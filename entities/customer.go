@@ -11,4 +11,5 @@ type Customer struct {
 	DateBirth time.Time
 	Document  string
 	Income    decimal.Decimal
+	Vehicle   string
 }

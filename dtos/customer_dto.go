@@ -9,6 +9,7 @@ import (
 
 type CustomerRequest struct {
 	Code     string          `json:"code"`
+	Vehicle  string          `json:"vehicle"`
 	DateBith time.Time       `json:"dateBith"`
 	Document string          `json:"document"`
 	Income   decimal.Decimal `json:"income"`
@@ -24,5 +25,6 @@ func (dto CustomerRequest) ToEntity() *entities.Customer {
 		DateBirth: dto.DateBith,
 		Document:  dto.Document,
 		Income:    dto.Income,
+		Vehicle:   dto.Vehicle,
 	}
 }
